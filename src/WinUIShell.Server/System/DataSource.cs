@@ -21,7 +21,6 @@ public sealed partial class DataSource : INotifyPropertyChanged, ICustomProperty
 
     public object? GetMember(string memberName)
     {
-        ArgumentNullException.ThrowIfNull(memberName);
         if (_members.TryGetValue(memberName, out Member? item))
         {
             return item.Value;
@@ -34,7 +33,6 @@ public sealed partial class DataSource : INotifyPropertyChanged, ICustomProperty
 
     public void SetMember(string memberName, object? value)
     {
-        ArgumentNullException.ThrowIfNull(memberName);
         if (_members.TryGetValue(memberName, out Member? item))
         {
             item.Value = value;
@@ -52,7 +50,6 @@ public sealed partial class DataSource : INotifyPropertyChanged, ICustomProperty
         // This is called from the binding engine with a name that XAML requests (bind name).
         // Record the bind name so that we can always raise the PropertyChanged event with the name that XAML requires.
 
-        ArgumentNullException.ThrowIfNull(name);
         if (_members.TryGetValue(name, out Member? item))
         {
             item.BindName = name;

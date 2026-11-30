@@ -142,9 +142,7 @@ public class DataSource : DynamicObject, IDictionary<string, object?>, IWinUIShe
     public bool ContainsKey(string key)
     {
         ArgumentNullException.ThrowIfNull(key);
-
-        string memberName = key.ToUpperInvariant();
-        return _memberNames.Contains(memberName);
+        return _memberNames.Contains(key);
     }
 
     public bool Remove(string key)
