@@ -44,11 +44,7 @@ public class DataSource : DynamicObject, IDictionary<string, object?>, IWinUIShe
 
     public object? this[string key]
     {
-        get
-        {
-            ArgumentNullException.ThrowIfNull(key);
-            return GetMember(key);
-        }
+        get => GetMember(key);
         set => SetMember(key, value);
     }
 
@@ -129,8 +125,6 @@ public class DataSource : DynamicObject, IDictionary<string, object?>, IWinUIShe
 
     public void Add(string key, object? value)
     {
-        ArgumentNullException.ThrowIfNull(key);
-
         if (ContainsKey(key))
         {
             throw new ArgumentException($"An element with the key '{key}' already exists in the DataSource.");
@@ -141,10 +135,7 @@ public class DataSource : DynamicObject, IDictionary<string, object?>, IWinUIShe
 
     public bool ContainsKey(string key)
     {
-        ArgumentNullException.ThrowIfNull(key);
-
-        string memberName = key.ToUpperInvariant();
-        return _memberNames.Contains(memberName);
+        return _memberNames.Contains(key);
     }
 
     public bool Remove(string key)
@@ -154,7 +145,6 @@ public class DataSource : DynamicObject, IDictionary<string, object?>, IWinUIShe
 
     public bool TryGetValue(string key, [MaybeNullWhen(false)] out object? value)
     {
-        ArgumentNullException.ThrowIfNull(key);
         return TryGetMember(key, out value);
     }
 
