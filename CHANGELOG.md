@@ -1,5 +1,18 @@
 # Changelog
 
+## [0.15.0] - 2026-12-05
+
+### Added
+
+- Added `Remove-WUIObject`
+- Supported case insensitive binding in `DataSource`
+- Supported delayed binding in `DataSource`
+
+### Fixed
+
+- Fixed an error when reloading the module
+- Fixed wrong namespaces of nested Enums
+
 ## [0.14.0] - 2026-11-03
 
 ### Changed
