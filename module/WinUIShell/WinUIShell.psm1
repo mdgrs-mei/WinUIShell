@@ -4,13 +4,17 @@ param(
     [String]$ServerModuleRoot
 )
 
+$privateScripts = @(Get-ChildItem $PSScriptRoot/Private/*.ps1 -Exclude _*)
 $publicScripts = @(Get-ChildItem $PSScriptRoot/Public/*.ps1)
-foreach ($private:script in $publicScripts) {
+foreach ($private:script in ($privateScripts + $publicScripts)) {
     . $script.FullName
 }
 
-$netVersion = 'net8.0'
-$clientDll = "$PSScriptRoot/bin/$netVersion/WinUIShell.dll"
+if (WriteErrorIfRidNotSupported) {
+    return
+}
+
+$clientDll = "$PSScriptRoot/bin/$($script:clientNetVersion)/WinUIShell.dll"
 Import-Module $clientDll
 
 $script:isMainRunspace = $false
@@ -25,9 +29,12 @@ $MyInvocation.MyCommand.ScriptBlock.Module.OnRemove = {
     }
 }
 
+$serverPath = $null
 if ($script:isMainRunspace) {
-    $serverTarget = 'net10.0-windows10.0.18362.0'
-    $serverPath = "$PSScriptRoot/bin/$serverTarget/WinUIShell.Server.exe"
+    $serverPath = GetServerExePath $ServerModuleRoot
+    if ($null -eq $serverPath) {
+        return
+    }
 }
 
 $modulePath = $MyInvocation.MyCommand.Path
