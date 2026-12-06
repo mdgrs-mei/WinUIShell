@@ -55,7 +55,7 @@ internal interface IPage
                     page);
             }
 
-            var eventArgsId = CommandClient.Get().CreateObjectWithId(
+            var eventArgsId = EventArgsStore.Get().Register(
                 temporaryQueueId,
                 "WinUIShell.Microsoft.UI.Xaml.RoutedEventArgs, WinUIShell",
                 eventArgs);
@@ -72,7 +72,7 @@ internal interface IPage
 
             await EventCallback.s_binder.WaitEventCallbackAsync(pageProperty.OnLoadedCallbackRunspaceMode, invokeTask);
 
-            CommandClient.Get().RemoveObject(processingQueueId, eventArgsId);
+            EventArgsStore.Get().Remove(processingQueueId, eventArgs);
             disabledControls.Enable();
 
             EventCallback.s_binder.ExitEventCallback(parentWindow);
