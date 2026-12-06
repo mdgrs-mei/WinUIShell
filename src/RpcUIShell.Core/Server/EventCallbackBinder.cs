@@ -93,7 +93,7 @@ public class EventCallbackBinder<TDisabledControlsHolder> where TDisabledControl
             ObjectId? eventArgsId = null;
             if (eventArgs is not null)
             {
-                eventArgsId = CommandClient.Get().CreateObjectWithId(
+                eventArgsId = EventArgsStore.Get().Register(
                     temporaryQueueId,
                     eventArgsTypeName,
                     eventArgs);
@@ -112,9 +112,9 @@ public class EventCallbackBinder<TDisabledControlsHolder> where TDisabledControl
 
             await WaitEventCallbackAsync(runspaceMode, invokeTask);
 
-            if (eventArgsId is not null)
+            if (eventArgs is not null)
             {
-                CommandClient.Get().RemoveObject(processingQueueId, eventArgsId);
+                EventArgsStore.Get().Remove(processingQueueId, eventArgs);
             }
             disabledControls.Enable();
 
