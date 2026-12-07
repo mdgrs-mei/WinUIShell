@@ -18,10 +18,10 @@ jobs:
       - name: Build
         shell: pwsh
         run: |
-          & ./Build.ps1 -Configuration Release -ExportApi
+          & ./Build.ps1 -Configuration Release -ExportApi -BuildAllRuntimes
       - name: Publish
         env:
           NUGET_API_KEY: ${{ secrets.NUGET_API_KEY }}
         shell: pwsh
         run: |
-          Publish-Module -Path ./module/WinUIShell -NuGetApiKey "$env:NUGET_API_KEY"
+          & ./tools/PublishModule.ps1 -ApiKey "$env:NUGET_API_KEY"

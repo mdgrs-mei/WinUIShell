@@ -20,16 +20,29 @@ Scripting WinUI 3 with PowerShell.
 > [!IMPORTANT]
 > Starting from v0.10.0, the WinUIShell namespace structure follows the original namespace structure in the WindowsAppSDK. For example, `Button` class belongs to the `WinUIShell.Microsoft.UI.Xaml.Controls` namespace.
 
+## Requirements
+
+- PowerShell 7.4 or newer
+- Windows 10/11 build 10.0.17763.0 or newer
+
 ## Installation
 
 ```powershell
 Install-PSResource -Name WinUIShell
 ```
 
-## Requirements
+After installing the core module, you need to install the server for your current platform:
 
-- PowerShell 7.4 or newer
-- Windows 10/11 build 10.0.17763.0 or newer
+```powershell
+Install-WUIServer
+```
+
+When updating the module, always run `Install-WUIServer` as well to update the server. Since the server executable is relatively large, we recommend using the `-UninstallOldVersions` parameter to remove older versions:
+
+```powershell
+Update-PSResource -Name WinUIShell
+Install-WUIServer -UninstallOldVersions
+```
 
 ## Quick Start
 
