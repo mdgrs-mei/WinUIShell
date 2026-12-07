@@ -1,5 +1,19 @@
 # Changelog
 
+## [0.16.0] - 2026-12-07
+
+### Added
+
+- Added `Install-WUIServer`
+
+### Changed
+
+- Now the server needs to be installed separately by `Install-WUIServer`
+
+### Fixed
+
+- Fixed an issue where WebView example does not render a page
+
 ## [0.15.0] - 2026-12-05
 
 ### Added
