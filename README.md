@@ -4,7 +4,6 @@
 
 [![GitHub license](https://img.shields.io/github/license/mdgrs-mei/WinUIShell)](https://github.com/mdgrs-mei/WinUIShell/blob/main/LICENSE)
 [![PowerShell Gallery](https://img.shields.io/powershellgallery/p/WinUIShell)](https://www.powershellgallery.com/packages/WinUIShell)
-[![PowerShell Gallery](https://img.shields.io/powershellgallery/dt/WinUIShell)](https://www.powershellgallery.com/packages/WinUIShell)
 
 Scripting WinUI 3 with PowerShell.
 
@@ -13,12 +12,6 @@ Scripting WinUI 3 with PowerShell.
 *WinUIShell* is a PowerShell module that allows you to create WinUI 3 applications in PowerShell.
 
 </div>
-
-> [!NOTE]
-> This module is in its prototyping phase. Frequent breaking changes are expected until this notice is removed.
-
-> [!IMPORTANT]
-> Starting from v0.10.0, the WinUIShell namespace structure follows the original namespace structure in the WindowsAppSDK. For example, `Button` class belongs to the `WinUIShell.Microsoft.UI.Xaml.Controls` namespace.
 
 ## Requirements
 
@@ -31,7 +24,7 @@ Scripting WinUI 3 with PowerShell.
 Install-PSResource -Name WinUIShell
 ```
 
-After installing the core module, you need to install the server for your current platform:
+After installing the core module, you need to install the server for your current platform (x64 or arm64):
 
 ```powershell
 Install-WUIServer
